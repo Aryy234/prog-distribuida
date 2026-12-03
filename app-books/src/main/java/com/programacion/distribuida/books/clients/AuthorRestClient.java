@@ -11,8 +11,8 @@ import java.util.List;
 @Path("/authors")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-
-@RegisterRestClient(configKey = "AuthorRestClient")
+//@RegisterRestClient(configKey = "AuthorRestClient")
+@RegisterRestClient(baseUri = "stork://authors-api")
 @ApplicationScoped
 public interface AuthorRestClient {
 
