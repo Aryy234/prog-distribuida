@@ -1,0 +1,9 @@
+#api ejecutar: traefik
+api:
+  insecure: true
+  dashboard: true
+entryPoints:
+  http:
+    address: ":7070"
+  traefik:
+    address: ":8888"
