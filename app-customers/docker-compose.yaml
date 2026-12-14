@@ -1,0 +1,19 @@
+# Infraestructura para app-customers: PostgreSQL + Consul
+services:
+
+  db:
+    image: postgres:17
+    restart: always
+    environment:
+      POSTGRES_USER: "postgres"
+      POSTGRES_PASSWORD: "postgres"
+      POSTGRES_DB: modelo-db
+    ports:
+      - "${DB_PORT:-5432}:5432"   # si ya tienes PostgreSQL local: DB_PORT=5433 docker compose up -d
+
+  consul:
+    image: hashicorp/consul:1.21
+    restart: always
+    command: agent -dev -client=0.0.0.0 -ui
+    ports:
+      - "8500:8500"
