@@ -3,6 +3,7 @@ package com.programacion.distribuida.books;
 import io.quarkus.runtime.ShutdownEvent;
 import io.quarkus.runtime.StartupEvent;
 import io.vertx.core.Vertx;
+import io.vertx.ext.consul.CheckOptions;
 import io.vertx.ext.consul.ConsulClient;
 import io.vertx.ext.consul.ConsulClientOptions;
 import io.vertx.ext.consul.ServiceOptions;
@@ -48,11 +49,19 @@ public class BooksLifeCycle {
             String ipAddress = InetAddress.getLocalHost().getHostAddress();
             serviceId = UUID.randomUUID().toString();
 
+            var checkUrl = "http://" + ipAddress + ":" + appPort + "/health";
+
+            var checkOptions = new CheckOptions()
+                    .setHttp(checkUrl)
+                    .setInterval("10s")
+                    .setDeregisterAfter("10s");
+
             ServiceOptions serviceOptions = new ServiceOptions()
                     .setName(appName)
                     .setId(serviceId)
                     .setAddress(ipAddress)
-                    .setPort(appPort);
+                    .setPort(appPort)
+                    .setCheckOptions(checkOptions);
 
             client.registerService(serviceOptions);
         } catch (Exception ex) {

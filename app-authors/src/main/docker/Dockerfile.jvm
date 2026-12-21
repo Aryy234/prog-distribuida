@@ -1,0 +1,30 @@
+
+FROM eclipse-temurin:25.0.5.1_2-jre-alpine
+
+# -- Comandos de docker
+
+# -- Construir la imagen
+# Ir a la ruta en este caso app-authors y ejecutar el siguiente comando para construir la imagen de docker
+# docker build -f src/main/docker/Dockerfile.jvm -t app-authors .
+
+# -- Listar imagenes de docker
+# docker images ls
+
+# -- Crear un contenedor y ejecutar la imagen de docker
+# -- docker run --rm --name app-authors1 app-authors
+
+
+
+
+ENV LANGUAGE='en_US:en'
+
+RUN mkdir /app
+WORKDIR /app
+
+COPY build/quarkus-app/lib/ ./lib
+COPY build/quarkus-app/quarkus ./quarkus
+COPY build/quarkus-app/app ./app
+COPY build/quarkus-app/quarkus-run.jar app.jar
+
+CMD ["java", "-jar", "app.jar"]
+
